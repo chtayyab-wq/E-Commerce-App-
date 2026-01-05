@@ -1,0 +1,544 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg-gradient-1: linear-gradient(135deg, #0f172a 0%, #0b1220 100%);
+  --accent-1: #7c3aed; /* violet-600 */
+  --accent-2: #06b6d4; /* cyan-500 */
+  --muted: #6b7280;
+  --glass: rgba(255,255,255,0.04);
+}
+
+/* Navbar branding / color tokens */
+:root {
+  --nav-text: #e6eef8; /* slightly off-white for contrast */
+  --nav-muted: rgba(230,238,248,0.6);
+  --search-bg: rgba(255,255,255,0.04);
+  --search-input-color: #ecf3ff;
+}
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* Modern SaaS theme accents */
+.navbar-modern {
+  background: var(--bg-gradient-1);
+  background-image: linear-gradient(90deg, rgba(2,6,23,0.85), rgba(6,10,20,0.85));
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.navbar-modern,
+.navbar-modern .nav-brand-text,
+.navbar-modern .nav-link {
+  color: var(--nav-text) !important;
+}
+
+/* nav-text helper for elements inside nav that should use nav color */
+.nav-text { color: var(--nav-text) !important; }
+
+/* Ensure .btn-light inside navbar contrasts (white bg, dark text) */
+.navbar-modern .btn-light {
+  background: #ffffff;
+  color: #0b1220;
+  border: 1px solid rgba(11,18,32,0.06);
+  box-shadow: 0 8px 28px rgba(2,6,23,0.08);
+}
+.navbar-modern .btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 48px rgba(11,18,32,0.08);
+}
+
+/* Slight tweak for login button when specifically targeted */
+.login-btn { padding-left: 12px; padding-right: 12px; border-radius: 999px; }
+
+/* Ghost button variant for navbar (no background, uses nav color) */
+.btn-ghost {
+  background: transparent !important;
+  border: none !important;
+  color: var(--nav-text) !important;
+  padding: 6px 8px;
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.03);
+  transform: translateY(-2px);
+}
+
+.nav-brand-text { color: var(--nav-text); font-weight: 700; }
+
+.sidebar-desktop {
+  background: linear-gradient(180deg, rgba(8,10,20,1), rgba(12,16,30,1));
+  box-shadow: 8px 0 30px rgba(2,6,23,0.6);
+}
+
+.logo-mark {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.logo-mark.small { width: 36px; height: 36px; border-radius: 8px; }
+.logo-e {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.logo-e.small-e { font-size: 1rem; font-weight: 700; }
+
+/* Sidebar & mobile animations */
+.mobile-toggle {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 1050;
+  border-radius: 8px;
+}
+
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 260px;
+  transform: translateX(-110%);
+  transition: transform 280ms cubic-bezier(.2,.8,.2,1);
+  z-index: 1060;
+  box-shadow: 8px 0 24px rgba(0,0,0,0.12);
+}
+
+.mobile-sidebar.open {
+  transform: translateX(0);
+}
+
+/* link hover background and subtle highlight */
+.nav-link.sidebar-link {
+  padding: 0.45rem 0.5rem;
+  border-radius: 8px;
+}
+.nav-link.sidebar-link.active,
+.nav-link.sidebar-link:hover {
+  background: linear-gradient(90deg, rgba(124,58,237,0.08), rgba(6,182,212,0.06));
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+}
+
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1055;
+}
+
+.sidebar-desktop {
+  transition: width 220ms ease, transform 220ms ease;
+}
+
+.sidebar-link {
+  transition: transform 180ms ease, color 160ms ease;
+}
+
+.sidebar-link:hover {
+  transform: translateX(6px);
+  color: #f8f9fa !important;
+}
+
+/* Collapsed sidebar styles */
+.sidebar-collapsed {
+  width: 72px !important;
+}
+.sidebar-collapsed .nav-link {
+  justify-content: center;
+}
+.sidebar-collapsed .nav-link .icon-wrapper {
+  margin-right: 0 !important;
+}
+.sidebar-collapsed .nav-link span {
+  display: none;
+}
+
+/* Active route indicator - subtle glowing bar */
+.nav-link.active {
+  background: linear-gradient(90deg, rgba(124,58,237,0.08), rgba(6,182,212,0.06));
+  box-shadow: 0 8px 26px rgba(2,6,23,0.28);
+  position: relative;
+}
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+  box-shadow: 0 6px 18px rgba(124,58,237,0.18);
+}
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  box-shadow: 0 8px 20px rgba(124,58,237,0.18);
+}
+
+/* Button glow and micro animations */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.btn-glow:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.18);
+}
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(99,102,241,0.12), transparent 20%);
+  transform: translateX(-100%) translateY(-100%);
+  transition: transform 600ms cubic-bezier(.2,.9,.2,1);
+  pointer-events: none;
+}
+.btn-glow:hover::after {
+  transform: translateX(0) translateY(0);
+}
+
+/* subtle floating animation */
+@keyframes floatY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* small pulsing accent for badges */
+@keyframes pulseAccent {
+  0% { box-shadow: 0 0 0 0 rgba(124,58,237,0.15); }
+  70% { box-shadow: 0 0 0 8px rgba(124,58,237,0); }
+  100% { box-shadow: 0 0 0 0 rgba(124,58,237,0); }
+}
+
+.badge-accent {
+  background: var(--accent-1);
+  color: white;
+  animation: pulseAccent 2.6s infinite;
+}
+
+/* product card elevated style */
+.card.elevated {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(2,6,23,0.12);
+  transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms ease;
+}
+.card.elevated:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 18px 50px rgba(2,6,23,0.16);
+}
+
+/* Modal / Admin cart styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 180ms ease;
+}
+
+.cart-modal {
+  width: 520px;
+  max-width: calc(100% - 32px);
+  border-radius: 12px;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PRODUCT CARD FIXED LAYOUT */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 360px; /* ensures reasonable card size */
+}
+
+.product-image {
+  height: 180px;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.04));
+}
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem !important;
+}
+
+.product-title {
+  /* Make title visually prominent and consistent */
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.2rem;
+  margin-bottom: 0.5rem;
+  height: 1.4rem; /* reserve single-line height */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-desc {
+  height: 3.6rem; /* fixed description area */
+  overflow: auto;
+  font-size: 0.95rem;
+  line-height: 1.2rem;
+  color: var(--muted);
+  padding-right: 4px; /* room for scrollbar */
+}
+.product-desc::-webkit-scrollbar {
+  width: 6px;
+}
+.product-desc::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.12);
+  border-radius: 6px;
+}
+
+.product-actions {
+  height: 56px; /* fixed actions area */
+  margin-top: 0.75rem;
+}
+
+.action-btn {
+  min-width: 100px;
+}
+
+@media (max-width: 768px) {
+  .product-image { height: 140px; }
+  .product-card { min-height: 320px; }
+  .product-desc { height: 3rem; }
+}
+
+/* subtle focus outlines for accessibility */
+.focus-outline:focus {
+  outline: 3px solid rgba(124,58,237,0.12);
+  outline-offset: 3px;
+}
+
+/* Image object-fit helper for bootstrap img */
+.object-fit-cover {
+  object-fit: cover;
+}
+
+/* Subtle entrance animation for cards */
+.fade-up {
+  transform: translateY(8px);
+  opacity: 0;
+  transition: transform 360ms ease, opacity 360ms ease;
+}
+.fade-up.in-view {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Status badge styles */
+.status-badge {
+  animation: badgePulse 2s infinite;
+  padding: 0.35rem 0.7rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* Helper for text sizing */
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Global button glow animation ------------------------------------------------- */
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 0px rgba(124,58,237,0.0);
+  }
+  50% {
+    box-shadow: 0 8px 40px rgba(124,58,237,0.12);
+  }
+  100% {
+    box-shadow: 0 0 0px rgba(124,58,237,0.0);
+  }
+}
+
+/* Apply to native buttons, inputs and bootstrap .btn elements */
+button,
+input[type="button"],
+input[type="submit"],
+.btn,
+.action-btn {
+  transition: box-shadow 240ms ease, transform 160ms ease, background-color 160ms ease;
+  will-change: transform, box-shadow;
+  border-radius: 8px; /* slightly rounded corners across the app */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* gentle hover glow and lift */
+button:not(.no-glow):hover,
+input[type="button"]:not(.no-glow):hover,
+input[type="submit"]:not(.no-glow):hover,
+.btn:not(.no-glow):hover,
+.action-btn:not(.no-glow):hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(124,58,237,0.12);
+}
+
+/* focus-visible for accessibility: subtle glow and outline */
+button:not(.no-glow):focus-visible,
+input[type="button"]:not(.no-glow):focus-visible,
+input[type="submit"]:not(.no-glow):focus-visible,
+.btn:not(.no-glow):focus-visible,
+.action-btn:not(.no-glow):focus-visible {
+  animation: glowPulse 2.6s ease-in-out infinite;
+  outline: 3px solid rgba(124,58,237,0.12);
+  outline-offset: 3px;
+}
+
+/* slight press feedback */
+button:not(.no-glow):active,
+input[type="button"]:not(.no-glow):active,
+input[type="submit"]:not(.no-glow):active,
+.btn:not(.no-glow):active,
+.action-btn:not(.no-glow):active {
+  transform: translateY(0) scale(0.995);
+}
+
+/* lighter baseline shadow for colored buttons to keep depth consistent */
+.btn-primary:not(.no-glow),
+.btn-info:not(.no-glow),
+.btn-success:not(.no-glow),
+.btn-warning:not(.no-glow) {
+  box-shadow: 0 6px 18px rgba(124,58,237,0.06);
+}
+
+/* opt-out class to disable glow on specific controls */
+.no-glow {
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* Utility for a stronger glow when explicitly applied */
+.glow-intense:not(.no-glow) {
+  animation: glowPulse 1.6s ease-in-out infinite;
+}
+
+/* Tooltip for collapsed icons */
+.sidebar-desktop .nav-link[title]:hover::after,
+.sidebar-desktop .nav-link[title]:focus::after {
+  content: attr(title);
+  position: absolute;
+  left: 82px;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  top: 50%;
+  z-index: 1200;
+}
+
+/* Slightly stronger CTA style */
+.btn-primary.btn-glow {
+  background-image: linear-gradient(90deg, #6d28d9, #0891b2);
+  border: none;
+}
+.btn-primary.btn-glow:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 48px rgba(13, 148, 136, 0.18);
+}
+
+/* Search input styling */
+.search-group {
+  display: flex;
+  align-items: center;
+  background: var(--search-bg);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 8px 28px rgba(2,6,23,0.10);
+}
+.search-group .input-group-text {
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+}
+.search-input {
+  border: 0;
+  background: transparent;
+  color: var(--search-input-color);
+  padding: 8px 10px;
+  flex: 1 1 auto;
+}
+.search-input::placeholder {
+  color: rgba(203,213,225,0.6);
+}
+.search-btn {
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-btn svg { opacity: 0.98; }
+.search-group:focus-within { box-shadow: 0 14px 42px rgba(99,102,241,0.08); }
+
+/* Outline-light adjustments so text and borders contrast against navbar */
+.btn-outline-light {
+  color: var(--nav-text);
+  border-color: rgba(255,255,255,0.12);
+}
+.btn-outline-light:hover {
+  background: rgba(255,255,255,0.04);
+  color: var(--nav-text);
+}
+
+/* Ensure dropdown items readable */
+.dropdown-menu .dropdown-item {
+  color: #0b1220;
+}
+.dropdown-menu { background: #f8fafc; }
